@@ -1,0 +1,9 @@
+M1 static predictors, mispredict counts
+random programs, seeds 1-20
+insns=7452 alu=4441 branches=661 taken=459 jumps=214 loads=402 stores=1734
+mispredicts: nt=459 t=202 btfn=185
+CoreMark, 1 iteration, rv32i -O2, whole program
+insns=776845 alu=466085 branches=209277 taken=129676 jumps=26694 loads=57835 stores=16954
+mispredicts: nt=129676 t=79601 btfn=51939
+CoreMark timed section, RTL sim
+cycles=918529 insns=747072 cpi=1.2295
