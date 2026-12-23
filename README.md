@@ -7,4 +7,4 @@ Status: M0 skeleton. No results yet.
 Build: make
 Run: ./perfmodel traces/sample.csv
 
-AI assistance: to be stated here as in the RISCV repo.
+AI assistance: code, scripts and debugging in this repo were done with help from Claude.
