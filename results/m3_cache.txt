@@ -1,0 +1,9 @@
+cache: size=256 ways=1 accesses=73881 miss=10340
+cache: size=256 ways=2 accesses=73881 miss=8925
+cache: size=256 ways=4 accesses=73881 miss=8081
+cache: size=1024 ways=1 accesses=73881 miss=1145
+cache: size=1024 ways=2 accesses=73881 miss=662
+cache: size=1024 ways=4 accesses=73881 miss=477
+cache: size=4096 ways=1 accesses=73881 miss=236
+cache: size=4096 ways=2 accesses=73881 miss=212
+cache: size=4096 ways=4 accesses=73881 miss=197

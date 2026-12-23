@@ -53,5 +53,27 @@ int main(int argc, char **argv) {
         printf("2bit: entries=%d miss=%ld\n", size, miss2);
         printf("gshare: entries=%d miss=%ld\n", size, missg);
     }
+    for (int size = 256; size <= 4096; size *= 4) {
+        for (int ways = 1; ways <= 4; ways *= 2) {
+            int sets = size / (16 * ways);
+            std::vector<long> tag(sets * ways, -1), used(sets * ways, 0);
+            long acc = 0, miss = 0;
+            for (size_t i = 0; i < t.size(); i++) {
+                if (t[i].kind != 'L' && t[i].kind != 'S') continue;
+                if (t[i].addr >= 0x10000000) continue;
+                long line = t[i].addr / 16;
+                int base = (line % sets) * ways;
+                int hit = -1, old = base;
+                for (int w = base; w < base + ways; w++) {
+                    if (tag[w] == line) hit = w;
+                    if (used[w] < used[old]) old = w;
+                }
+                acc++;
+                if (hit < 0) { miss++; hit = old; tag[hit] = line; }
+                used[hit] = acc;
+            }
+            printf("cache: size=%d ways=%d accesses=%ld miss=%ld\n", size, ways, acc, miss);
+        }
+    }
     return 0;
 }
