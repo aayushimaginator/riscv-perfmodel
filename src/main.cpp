@@ -75,5 +75,18 @@ int main(int argc, char **argv) {
             printf("cache: size=%d ways=%d accesses=%ld miss=%ld\n", size, ways, acc, miss);
         }
     }
+    long redirects = 0, stalls = 0;
+    for (size_t i = 0; i < t.size(); i++) {
+        if (t[i].taken) redirects++;
+        if (i == 0 || t[i - 1].kind != 'L') continue;
+        int rd = (t[i - 1].insn >> 7) & 31;
+        int op = t[i].insn & 127;
+        int rs1 = (t[i].insn >> 15) & 31;
+        int rs2 = (t[i].insn >> 20) & 31;
+        int uses1 = op != 0x37 && op != 0x17 && op != 0x6f;
+        int uses2 = op == 0x33 || op == 0x23 || op == 0x63;
+        if (rd != 0 && ((uses1 && rs1 == rd) || (uses2 && rs2 == rd))) stalls++;
+    }
+    printf("model: insns=%ld redirects=%ld stalls=%ld cycles=%ld\n", n, redirects, stalls, n + redirects + stalls);
     return 0;
 }
