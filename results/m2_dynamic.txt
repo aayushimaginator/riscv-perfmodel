@@ -1,0 +1,30 @@
+all.csv
+insns=7452 alu=4441 branches=661 taken=459 jumps=214 loads=402 stores=1734
+mispredicts: nt=459 t=202 btfn=185
+1bit: entries=16 miss=254
+1bit: entries=64 miss=258
+1bit: entries=256 miss=263
+1bit: entries=1024 miss=263
+2bit: entries=16 miss=225
+gshare: entries=16 miss=249
+2bit: entries=64 miss=253
+gshare: entries=64 miss=285
+2bit: entries=256 miss=271
+gshare: entries=256 miss=336
+2bit: entries=1024 miss=271
+gshare: entries=1024 miss=396
+cm.csv
+insns=776845 alu=466085 branches=209277 taken=129676 jumps=26694 loads=57835 stores=16954
+mispredicts: nt=129676 t=79601 btfn=51939
+1bit: entries=16 miss=62622
+1bit: entries=64 miss=59743
+1bit: entries=256 miss=59111
+1bit: entries=1024 miss=59099
+2bit: entries=16 miss=49814
+gshare: entries=16 miss=60134
+2bit: entries=64 miss=47761
+gshare: entries=64 miss=55786
+2bit: entries=256 miss=47134
+gshare: entries=256 miss=51681
+2bit: entries=1024 miss=47062
+gshare: entries=1024 miss=47060

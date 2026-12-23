@@ -33,5 +33,25 @@ int main(int argc, char **argv) {
         }
         printf("1bit: entries=%d miss=%ld\n", size, miss);
     }
+    for (int size = 16; size <= 1024; size *= 4) {
+        std::vector<int> two(size, 1), gsh(size, 1);
+        long miss2 = 0, missg = 0;
+        int hist = 0;
+        for (size_t i = 0; i < t.size(); i++) {
+            if (t[i].kind != 'B') continue;
+            int taken = t[i].taken;
+            int idx = (t[i].pc >> 2) % size;
+            int g = ((t[i].pc >> 2) ^ hist) % size;
+            if ((two[idx] >= 2) != taken) miss2++;
+            if ((gsh[g] >= 2) != taken) missg++;
+            if (taken && two[idx] < 3) two[idx]++;
+            if (!taken && two[idx] > 0) two[idx]--;
+            if (taken && gsh[g] < 3) gsh[g]++;
+            if (!taken && gsh[g] > 0) gsh[g]--;
+            hist = (hist * 2 + taken) % size;
+        }
+        printf("2bit: entries=%d miss=%ld\n", size, miss2);
+        printf("gshare: entries=%d miss=%ld\n", size, missg);
+    }
     return 0;
 }
