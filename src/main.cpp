@@ -22,5 +22,16 @@ int main(int argc, char **argv) {
     }
     printf("insns=%ld alu=%ld branches=%ld taken=%ld jumps=%ld loads=%ld stores=%ld\n", n, a, b, bt, j, l, s);
     printf("mispredicts: nt=%ld t=%ld btfn=%ld\n", mnt, mt, mb);
+    for (int size = 16; size <= 1024; size *= 4) {
+        std::vector<int> table(size, 0);
+        long miss = 0;
+        for (size_t i = 0; i < t.size(); i++) {
+            if (t[i].kind != 'B') continue;
+            int idx = (t[i].pc >> 2) % size;
+            if (table[idx] != t[i].taken) miss++;
+            table[idx] = t[i].taken;
+        }
+        printf("1bit: entries=%d miss=%ld\n", size, miss);
+    }
     return 0;
 }
