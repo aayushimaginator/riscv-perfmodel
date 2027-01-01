@@ -77,7 +77,7 @@ int main(int argc, char **argv) {
     }
     long redirects = 0, stalls = 0;
     for (size_t i = 0; i < t.size(); i++) {
-        if (t[i].taken) redirects++;
+        if (t[i].taken || (t[i].insn & 0x707f) == 0x100f) redirects++;
         if (i == 0 || t[i - 1].kind != 'L') continue;
         int rd = (t[i - 1].insn >> 7) & 31;
         int op = t[i].insn & 127;
